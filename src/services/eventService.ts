@@ -3,6 +3,8 @@ import { apiFetch } from "../lib/api";
 export interface Event {
   id: string;
   organizer_id: string;
+  organizer_name?: string;
+  company_name?: string;
   name: string;
   description?: string;
   poster?: string;
@@ -13,10 +15,17 @@ export interface Event {
   event_time?: string;
   genre?: string;
   status:
-  | "draft"
-  | "published"
-  | "finished"
-  | "cancelled";
+    | "draft"
+    | "published"
+    | "finished"
+    | "cancelled";
+  cooperation_package_id?: number;
+  cooperation_package_name?: string;
+  cooperation_duration?: string;
+  cooperation_price?: number | string;
+  cooperation_invoice_code?: string;
+  cooperation_payment_status?: "pending" | "paid" | "settlement" | "failed" | string;
+  cooperation_paid_at?: string;
   created_at?: string;
   updated_at?: string;
   min_price?: number;

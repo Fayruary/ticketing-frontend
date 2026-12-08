@@ -172,87 +172,135 @@ export default function EventsTab({
           { label: "Nama Event" },
           { label: "Kota" },
           { label: "Tanggal" },
+          { label: "Kerja Sama & Bayar" },
           { label: "Status" },
           { label: "", align: "right" },
         ]}
         empty="Belum ada event terdaftar."
         footer={<Pagination {...eventPg} onChange={eventPg.setPage} inCard />}
       >
-        {eventPg.pageItems.map((event) => (
-          <tr key={event.id} className="hover:bg-gray-50/70 transition-colors">
-            <td className={UI.td}>
-              <div className="flex items-center gap-3">
-                {(event as any).poster ? (
-                  <img
-                    src={(event as any).poster}
-                    alt=""
-                    className="w-10 h-10 rounded-lg object-cover bg-gray-100 shrink-0"
-                    onError={(e: any) => {
-                      e.target.style.visibility = "hidden";
-                    }}
-                  />
-                ) : (
-                  <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#111d5e] flex items-center justify-center shrink-0">
-                    <CalendarDays className="w-4 h-4" />
+        {eventPg.pageItems.map((event) => {
+          const isCoopEvent = Boolean(
+            event.cooperation_invoice_code || event.cooperation_package_name
+          );
+          const isCoopPaid =
+            event.cooperation_payment_status === "paid" ||
+            event.cooperation_payment_status === "settlement";
+
+          return (
+            <tr key={event.id} className="hover:bg-gray-50/70 transition-colors">
+              <td className={UI.td}>
+                <div className="flex items-center gap-3">
+                  {(event as any).poster ? (
+                    <img
+                      src={(event as any).poster}
+                      alt=""
+                      className="w-10 h-10 rounded-lg object-cover bg-gray-100 shrink-0"
+                      onError={(e: any) => {
+                        e.target.style.visibility = "hidden";
+                      }}
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#111d5e] flex items-center justify-center shrink-0">
+                      <CalendarDays className="w-4 h-4" />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <span className="font-semibold text-gray-900 block truncate max-w-[220px]">
+                      {event.name}
+                    </span>
+                    {(event.company_name || event.organizer_name) && (
+                      <span className="text-[11px] text-gray-500 block truncate max-w-[220px]">
+                        {event.company_name || event.organizer_name}
+                      </span>
+                    )}
                   </div>
+                </div>
+              </td>
+              <td className={UI.td}>{event.city || "-"}</td>
+              <td className={UI.td}>{formatDate(event.event_date)}</td>
+              <td className={UI.td}>
+                {isCoopEvent ? (
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <Badge tone={isCoopPaid ? "green" : "amber"}>
+                        {isCoopPaid ? "Sudah Bayar" : "Belum Bayar"}
+                      </Badge>
+                      {event.cooperation_duration && (
+                        <span className="text-[11px] font-semibold text-gray-600">
+                          {event.cooperation_duration}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-gray-500">
+                      {event.cooperation_package_name || "Paket Kerja Sama"}
+                      {event.cooperation_price
+                        ? ` · ${formatRupiah(event.cooperation_price)}`
+                        : ""}
+                    </div>
+                  </div>
+                ) : (
+                  <Badge tone="gray">Internal Admin</Badge>
                 )}
-                <span className="font-semibold text-gray-900">{event.name}</span>
-              </div>
-            </td>
-            <td className={UI.td}>{event.city || "-"}</td>
-            <td className={UI.td}>{formatDate(event.event_date)}</td>
-            <td className={UI.td}>
-              <Badge
-                tone={
-                  event.status === "published"
-                    ? "green"
-                    : event.status === "draft"
-                    ? "gray"
-                    : "amber"
-                }
-              >
-                {getStatusLabel(event.status)}
-              </Badge>
-            </td>
-            <td className={UI.td}>
-              <div className="flex items-center justify-end gap-1">
-                {event.status === "draft" && (
+              </td>
+              <td className={UI.td}>
+                <Badge
+                  tone={
+                    event.status === "published"
+                      ? "green"
+                      : event.status === "draft"
+                      ? "gray"
+                      : "amber"
+                  }
+                >
+                  {getStatusLabel(event.status)}
+                </Badge>
+              </td>
+              <td className={UI.td}>
+                <div className="flex items-center justify-end gap-1">
+                  {event.status === "draft" && (
+                    <button
+                      onClick={() => handlePublishEvent(event.id)}
+                      className={`${UI.btnLink} px-2`}
+                    >
+                      Publikasikan
+                    </button>
+                  )}
                   <button
-                    onClick={() => handlePublishEvent(event.id)}
-                    className={`${UI.btnLink} px-2`}
+                    onClick={() => setSelectedEventForTickets(event.id)}
+                    className={UI.iconBtn}
+                    title="Kategori Tiket"
                   >
-                    Publikasikan
+                    <Ticket className="w-4 h-4" />
                   </button>
-                )}
-                <button
-                  onClick={() => setSelectedEventForTickets(event.id)}
-                  className={UI.iconBtn}
-                  title="Kategori Tiket"
-                >
-                  <Ticket className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => {
-                    setEditingEvent(event);
-                    setEventForm(event);
-                    setShowEventForm(true);
-                  }}
-                  className={UI.iconBtn}
-                  title="Edit"
-                >
-                  <Pencil className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => handleDeleteEvent(event.id)}
-                  className={UI.iconBtnDanger}
-                  title="Hapus"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            </td>
-          </tr>
-        ))}
+                  <button
+                    onClick={() => {
+                      setEditingEvent(event);
+                      setEventForm({
+                        ...event,
+                        event_date: event.event_date
+                          ? String(event.event_date).slice(0, 10)
+                          : "",
+                      });
+                      setShowEventForm(true);
+                    }}
+                    className={UI.iconBtn}
+                    title="Edit"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDeleteEvent(event.id)}
+                    className={UI.iconBtnDanger}
+                    title="Hapus"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
       </Table>
 
       {/* Ticket Categories Sub-panel */}

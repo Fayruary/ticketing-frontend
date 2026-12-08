@@ -221,8 +221,25 @@ export default function AdminPage() {
   const handleDeleteEvent = (id: string) =>
     confirm("Hapus event ini?") && run(() => deleteEvent(id), "Event dihapus", fetchAll);
 
-  const handlePublishEvent = (id: string) =>
+  const handlePublishEvent = (id: string) => {
+    const target = events.find((e) => e.id === id);
+    const isUnpaidCoop =
+      target &&
+      (target.cooperation_invoice_code || target.cooperation_package_name) &&
+      target.cooperation_payment_status !== "paid" &&
+      target.cooperation_payment_status !== "settlement";
+
+    if (
+      isUnpaidCoop &&
+      !confirm(
+        "Event kerja sama ini berstatus BELUM BAYAR. Apakah Anda yakin tetap ingin mempublikasikannya?"
+      )
+    ) {
+      return;
+    }
+
     run(() => publishEvent(id), "Event dipublikasikan", fetchAll);
+  };
 
   const openCreateEvent = () => {
     setEditingEvent(null);

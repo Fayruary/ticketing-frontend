@@ -38,7 +38,7 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-gray-600 leading-relaxed">
-              Beli tiket konser, festival, sport event, dan event seru lainnya dengan mudah di LOKÉT. #PASTIBISA beli tiket event &amp; wahana idaman!
+              Beli tiket konser, festival, sport event, dan event seru lainnya dengan mudah di TixGoo. beli tiket event &amp; wahana idaman!
             </p>
 
             <div className="pt-2">
@@ -51,11 +51,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Tentang LOKÉT & Produk */}
+          {/* Column 2: Tentang TixGoo & Produk */}
           <div className="space-y-6">
             <div>
               <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">
-                Tentang LOKÉT
+                Tentang TixGoo
               </h4>
               <ul className="space-y-2 text-xs text-gray-600">
                 <li>
@@ -78,17 +78,17 @@ export default function Footer() {
               <ul className="space-y-2 text-xs text-gray-600">
                 <li>
                   <Link href="/" className="hover:text-blue-600 transition-colors">
-                    LOKET X
+                    TixGoo
                   </Link>
                 </li>
                 <li>
                   <Link href="/" className="hover:text-blue-600 transition-colors">
-                    LOKET Screen
+                    TixGoo Screen
                   </Link>
                 </li>
                 <li>
                   <Link href="/" className="hover:text-blue-600 transition-colors">
-                    LOKET Pro
+                    TixGoo Pro
                   </Link>
                 </li>
               </ul>
@@ -118,7 +118,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/" className="hover:text-blue-600 transition-colors">
-                  LOKET Crafter
+                  TixGoo Crafter
                 </Link>
               </li>
             </ul>
@@ -237,7 +237,7 @@ export default function Footer() {
         {/* Bottom Copyright */}
         <div className="mt-12 pt-6 border-t border-gray-100">
           <p className="text-[11px] text-gray-500 font-medium">
-            2026 LOKET (PT Global Loket Sejahtera)
+            2026 TixGoo (PT TixGoo)
           </p>
         </div>
       </div>

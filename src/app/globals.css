@@ -24,13 +24,21 @@
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f1f1;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #d4d4d8;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #a1a1aa;
+}
+
+/* Splash Screen Session Dismissal Rule */
+html.splash-dismissed #tixgoo-splash-screen {
+  display: none !important;
 }

@@ -6,6 +6,7 @@ export interface CooperationPackage {
   duration: string;
   price: number;
   description?: string;
+  includes_banner?: boolean;
 }
 
 export async function getPackages() {

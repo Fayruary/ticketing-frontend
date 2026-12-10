@@ -24,8 +24,8 @@ const tabTitles: Record<AdminTab, { title: string; subtitle: string }> = {
     subtitle: "Atur banner promosi yang tampil bergiliran di halaman utama pengunjung.",
   },
   packages: {
-    title: "Paket Kerja Sama Event Organizer",
-    subtitle: "Kelola paket kemitraan sistem tiket untuk EO dan promotor acara.",
+    title: "Kerja Sama & Pengajuan Event Organizer",
+    subtitle: "Review pengajuan event dari penyelenggara serta kelola paket kemitraan EO.",
   },
   users: {
     title: "Manajemen Pengguna & Akun",

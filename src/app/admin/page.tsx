@@ -669,6 +669,8 @@ export default function AdminPage() {
               setPackageForm={setPackageForm}
               handleSavePackage={handleSavePackage}
               handleDeletePackage={handleDeletePackage}
+              onPartnershipChanged={fetchAll}
+              onOpenEventsTab={() => setTab("events")}
             />
           )}
 

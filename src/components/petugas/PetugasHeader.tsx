@@ -11,7 +11,10 @@ import {
   QrCode,
   Users,
   ShoppingBag,
+  CalendarDays,
 } from "lucide-react";
+import CustomSelect from "@/components/ui/CustomSelect";
+import { formatDate } from "@/lib/utils";
 import type { AssignedEvent } from "@/services/staffService";
 
 export type PetugasTab = "dashboard" | "checkin" | "visitors" | "offline";
@@ -56,7 +59,7 @@ export default function PetugasHeader({
     },
     {
       id: "checkin",
-      label: "Validasi E-Ticket",
+      label: "Scan & Validasi QR",
       icon: <QrCode className="w-4 h-4" />,
       allowed: canCheckin,
     },
@@ -74,55 +77,63 @@ export default function PetugasHeader({
     },
   ];
 
+  const eventOptions = assignedEvents.map((evt) => {
+    const evtId = evt.id || (evt as any).event_id;
+    const evtName = evt.name || (evt as any).event_name || "Event Konser";
+    const subParts = [evt.city, evt.event_date ? formatDate(evt.event_date) : ""].filter(Boolean);
+    return {
+      value: evtId,
+      label: evtName,
+      description: subParts.join(" · ") || undefined,
+    };
+  });
+
   return (
     <header className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand / Logo */}
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2 group">
+        <div className="flex items-center gap-2.5 shrink-0">
+          <Link href="/" className="flex items-center group">
             <img
               src="/logo-tix.png"
               alt="TixGoo Logo"
               className="h-8 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </Link>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black uppercase tracking-wider border border-emerald-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#111d5e]/10 text-[#111d5e] text-[10px] font-black uppercase tracking-wider border border-[#111d5e]/20">
             <ShieldCheck className="w-3 h-3" />
             Petugas
           </span>
         </div>
 
-        {/* Event Switcher Dropdown */}
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-gray-500 font-medium hidden md:inline">Event:</span>
-          <select
-            value={selectedEventId}
-            onChange={(e) => setSelectedEventId(e.target.value)}
-            className="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:bg-white focus:border-[#111d5e] transition-colors cursor-pointer max-w-[180px] sm:max-w-xs truncate"
-          >
-            {assignedEvents.map((evt) => {
-              const evtId = evt.id || (evt as any).event_id;
-              const evtName = evt.name || (evt as any).event_name || "Event Konser";
-              return (
-                <option key={evtId} value={evtId}>
-                  {evtName}
-                </option>
-              );
-            })}
-          </select>
+        {/* Custom Event Switcher Dropdown */}
+        <div className="flex items-center gap-2 flex-1 max-w-xs sm:max-w-sm justify-center">
+          {assignedEvents.length > 0 && (
+            <CustomSelect
+              value={selectedEventId}
+              onChange={setSelectedEventId}
+              options={eventOptions}
+              placeholder="Pilih Event Tugas..."
+              searchable={assignedEvents.length > 4}
+              searchPlaceholder="Cari event penugasan..."
+              icon={<CalendarDays className="w-3.5 h-3.5" />}
+              size="sm"
+              className="w-full"
+            />
+          )}
           {refreshing && (
-            <RefreshCw className="w-3.5 h-3.5 text-gray-400 animate-spin hidden sm:inline" />
+            <RefreshCw className="w-4 h-4 text-[#111d5e] animate-spin shrink-0 hidden sm:inline" />
           )}
         </div>
 
         {/* User Info & Logout */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#111d5e]/10 text-[#111d5e] text-xs font-bold flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#111d5e] text-white text-xs font-bold flex items-center justify-center shrink-0">
               {user?.name?.slice(0, 2).toUpperCase() || "PT"}
             </div>
-            <div className="hidden sm:flex flex-col text-left">
-              <span className="text-xs font-semibold text-gray-900 leading-tight">
+            <div className="hidden md:flex flex-col text-left">
+              <span className="text-xs font-bold text-gray-900 leading-tight">
                 {user?.name}
               </span>
               <span className="text-[10px] font-bold text-emerald-600 uppercase">
@@ -135,7 +146,7 @@ export default function PetugasHeader({
               logout();
               onLogoutRedirect();
             }}
-            className="p-2 rounded-lg border border-gray-200 text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+            className="p-2 rounded-xl border border-gray-200 text-gray-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200 transition-colors cursor-pointer"
             title="Keluar dari Akun"
           >
             <LogOut className="w-4 h-4" />
@@ -144,29 +155,31 @@ export default function PetugasHeader({
       </div>
 
       {/* Dynamic Tab Navigation */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 border-t border-gray-100 bg-white">
-        <div className="flex items-center gap-1 overflow-x-auto py-1 scrollbar-hide">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                tab === t.id
-                  ? "bg-[#111d5e]/[0.08] text-[#111d5e] font-bold shadow-[inset_0_-2px_0_#111d5e]"
-                  : t.allowed
-                  ? "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                  : "text-gray-400 cursor-not-allowed opacity-60"
-              }`}
-              title={!t.allowed ? "Anda tidak memiliki hak akses untuk fitur ini" : undefined}
-            >
-              {t.icon}
-              <span>{t.label}</span>
-              {!t.allowed && <Lock className="w-3 h-3 text-gray-400 ml-0.5" />}
-            </button>
-          ))}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-100 bg-slate-50/60">
+        <div className="flex items-center gap-1.5 overflow-x-auto py-2 scrollbar-hide">
+          {tabs.map((t) => {
+            const isActive = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-[#111d5e] text-white shadow-xs"
+                    : t.allowed
+                    ? "bg-white text-gray-700 border border-gray-200/80 hover:border-[#111d5e]/40 hover:text-[#111d5e]"
+                    : "bg-gray-100/80 text-gray-400 border border-transparent cursor-not-allowed opacity-65"
+                }`}
+                title={!t.allowed ? "Anda tidak memiliki hak akses untuk fitur ini" : undefined}
+              >
+                {t.icon}
+                <span>{t.label}</span>
+                {!t.allowed && <Lock className="w-3 h-3 ml-0.5 opacity-70" />}
+              </button>
+            );
+          })}
         </div>
       </div>
     </header>
   );
 }
-

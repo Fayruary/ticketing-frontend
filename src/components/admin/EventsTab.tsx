@@ -7,7 +7,9 @@ import {
   Pencil,
   Trash2,
   Ticket,
+  Building2,
 } from "lucide-react";
+import CustomSelect from "@/components/ui/CustomSelect";
 import {
   UI,
   Table,
@@ -130,20 +132,24 @@ export default function EventsTab({
               </Field>
             ))}
             <Field label="Organizer" className="sm:col-span-2">
-              <select
-                value={(eventForm as any).organizer_id || ""}
-                onChange={(e) =>
-                  setEventForm({ ...eventForm, organizer_id: e.target.value })
+              <CustomSelect
+                value={String((eventForm as any).organizer_id || "")}
+                onChange={(val) =>
+                  setEventForm({ ...eventForm, organizer_id: val })
                 }
-                className={UI.input}
-              >
-                <option value="">Tanpa organizer</option>
-                {organizers.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.name} - {o.company_name}
-                  </option>
-                ))}
-              </select>
+                placeholder="Tanpa organizer"
+                searchable
+                searchPlaceholder="Cari nama organizer..."
+                icon={<Building2 className="w-4 h-4" />}
+                options={[
+                  { value: "", label: "Tanpa organizer" },
+                  ...organizers.map((o) => ({
+                    value: String(o.id),
+                    label: o.name,
+                    description: o.company_name || o.email || undefined,
+                  })),
+                ]}
+              />
             </Field>
             <Field label="Deskripsi" className="sm:col-span-2">
               <textarea

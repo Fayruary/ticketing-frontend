@@ -44,11 +44,13 @@ export interface TicketValidationResult {
  * tanpa langsung mengubah status tiket.
  */
 export async function validateTicketCode(
-  ticketCode: string
+  ticketCode: string,
+  eventId?: string
 ): Promise<TicketValidationResult> {
   const clean = ticketCode.trim();
+  const qs = eventId ? `?eventId=${encodeURIComponent(eventId)}` : "";
   const res = await apiFetch<TicketValidationResult>(
-    `/tickets/code/${encodeURIComponent(clean)}`
+    `/tickets/code/${encodeURIComponent(clean)}${qs}`
   );
   return res;
 }
@@ -57,13 +59,15 @@ export async function validateTicketCode(
  * Melakukan check-in tiket (mengubah status tiket menjadi 'used' dan mencatat riwayat masuk).
  */
 export async function checkinTicket(
-  ticketCode: string
+  ticketCode: string,
+  eventId?: string
 ): Promise<CheckinResponse> {
   const clean = ticketCode.trim();
   const res: any = await apiFetch<any>("/checkins", {
     method: "POST",
     body: JSON.stringify({
       ticket_code: clean,
+      ...(eventId ? { event_id: eventId } : {}),
     }),
   });
 

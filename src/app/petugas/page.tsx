@@ -199,7 +199,7 @@ export default function PetugasPage() {
         onLogoutRedirect={() => router.push("/")}
       />
 
-      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
         {/* State Kosong Jika Belum Ada Penugasan Event */}
         {assignedEvents.length === 0 ? (
           <div className="p-12 rounded-3xl bg-white border border-gray-200 text-center space-y-4 max-w-lg mx-auto my-12 shadow-xs">

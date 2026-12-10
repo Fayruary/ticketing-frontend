@@ -2,8 +2,9 @@
 
 import React, { Suspense, useEffect, useState, useRef, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { TrendingUp, Search, SlidersHorizontal, MapPin, Music, ChevronDown, X } from "lucide-react";
+import { TrendingUp, Search, SlidersHorizontal, MapPin, Music, X } from "lucide-react";
 import EventCard, { EventCardData } from "./EventCard";
+import CustomSelect from "@/components/ui/CustomSelect";
 import { getEvents, type Event } from "@/services/eventService";
 
 interface EventGridSectionProps {
@@ -75,7 +76,12 @@ function EventGridContent({ className = "" }: EventGridSectionProps) {
         const published = list.filter((e) => {
           if (e.status !== "published") return false;
           if (city !== ALL_CITIES && (e.city ?? "").toLowerCase() !== city.toLowerCase()) return false;
-          if (genre !== "Semua" && (e.genre ?? "").toLowerCase() !== genre.toLowerCase()) return false;
+          if (genre !== "Semua") {
+            const g = genre.trim().toLowerCase();
+            const eventGenre = (e.genre ?? "").trim().toLowerCase();
+            const eventDesc = (e.description ?? "").toLowerCase();
+            if (!eventGenre.includes(g) && !eventDesc.includes(g)) return false;
+          }
           if (q) {
             const haystack = [e.name, e.venue, e.city, (e as any).organizer_name]
               .filter(Boolean)
@@ -209,21 +215,21 @@ function EventGridContent({ className = "" }: EventGridSectionProps) {
 
       {/* Filters (kota dipilih lewat Navbar) */}
       {showFilters && (
-        <div className="flex flex-wrap gap-3 mb-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
-          <div className="relative">
-            <div className="flex items-center gap-1.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
-              <Music className="w-3.5 h-3.5 text-gray-500" />
-            </div>
-            <select
+        <div className="flex flex-wrap items-center gap-3 mb-6 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-gray-600">Genre Musik:</span>
+            <CustomSelect
               value={genre}
-              onChange={(e) => setGenre(e.target.value)}
-              className="pl-8 pr-8 py-2 bg-white border border-gray-200 rounded-full text-xs font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#111d5e] appearance-none cursor-pointer"
-            >
-              {GENRES.map((g) => (
-                <option key={g} value={g}>{g}</option>
-              ))}
-            </select>
-            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
+              onChange={setGenre}
+              options={GENRES.map((g) => ({
+                value: g,
+                label: g === "Semua" ? "Semua Genre" : g,
+              }))}
+              icon={<Music className="w-3.5 h-3.5" />}
+              size="sm"
+              variant="pill"
+              className="min-w-[165px]"
+            />
           </div>
         </div>
       )}

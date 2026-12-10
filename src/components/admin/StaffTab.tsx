@@ -13,7 +13,9 @@ import {
   X,
   KeyRound,
   ChevronRight,
+  CalendarDays,
 } from "lucide-react";
+import CustomSelect from "@/components/ui/CustomSelect";
 import {
   UI,
   Table,
@@ -229,20 +231,25 @@ export default function StaffTab({
 
         {staffSubTab === "assignments" && (
           <div className="flex items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-gray-500 shrink-0" />
             <span className="text-xs text-gray-500 font-medium shrink-0">Filter Event:</span>
-            <select
+            <CustomSelect
               value={staffFilterEvent}
-              onChange={(e) => setStaffFilterEvent(e.target.value)}
-              className="text-xs py-1.5 px-2.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 font-medium focus:outline-none focus:border-[#111d5e]"
-            >
-              <option value="">Semua Event ({events.length})</option>
-              {events.map((evt) => (
-                <option key={evt.id} value={evt.id}>
-                  {evt.name}
-                </option>
-              ))}
-            </select>
+              onChange={setStaffFilterEvent}
+              size="sm"
+              searchable
+              searchPlaceholder="Cari event..."
+              icon={<Filter className="w-3.5 h-3.5" />}
+              menuAlign="right"
+              className="min-w-[210px]"
+              options={[
+                { value: "", label: `Semua Event (${events.length})` },
+                ...events.map((evt) => ({
+                  value: evt.id,
+                  label: evt.name,
+                  description: evt.city || undefined,
+                })),
+              ]}
+            />
           </div>
         )}
       </div>
@@ -552,39 +559,39 @@ export default function StaffTab({
 
             <form onSubmit={handleAssignStaff} className="space-y-4">
               <Field label="Pilih Event *">
-                <select
-                  required
+                <CustomSelect
                   value={assignForm.event_id}
-                  onChange={(e) =>
-                    setAssignForm({ ...assignForm, event_id: e.target.value })
+                  onChange={(val) =>
+                    setAssignForm({ ...assignForm, event_id: val })
                   }
-                  className={UI.input}
-                >
-                  <option value="">-- Pilih Event --</option>
-                  {events.map((evt) => (
-                    <option key={evt.id} value={evt.id}>
-                      {evt.name} ({formatDate(evt.event_date)})
-                    </option>
-                  ))}
-                </select>
+                  placeholder="-- Pilih Event --"
+                  searchable
+                  searchPlaceholder="Cari nama event..."
+                  icon={<CalendarDays className="w-4 h-4" />}
+                  options={events.map((evt) => ({
+                    value: evt.id,
+                    label: evt.name,
+                    description: formatDate(evt.event_date),
+                  }))}
+                />
               </Field>
 
               <Field label="Pilih Akun Petugas *">
-                <select
-                  required
+                <CustomSelect
                   value={assignForm.user_id}
-                  onChange={(e) =>
-                    setAssignForm({ ...assignForm, user_id: e.target.value })
+                  onChange={(val) =>
+                    setAssignForm({ ...assignForm, user_id: val })
                   }
-                  className={UI.input}
-                >
-                  <option value="">-- Pilih Akun Petugas --</option>
-                  {petugasUsers.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} ({p.email})
-                    </option>
-                  ))}
-                </select>
+                  placeholder="-- Pilih Akun Petugas --"
+                  searchable
+                  searchPlaceholder="Cari nama atau email petugas..."
+                  icon={<Users className="w-4 h-4" />}
+                  options={petugasUsers.map((p) => ({
+                    value: p.id,
+                    label: p.name,
+                    description: p.email,
+                  }))}
+                />
               </Field>
 
               <div>

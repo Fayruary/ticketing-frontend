@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Filter } from "lucide-react";
+import CustomSelect from "@/components/ui/CustomSelect";
 import {
   UI,
   Table,
@@ -80,17 +81,20 @@ export default function OrdersTab({ orders }: OrdersTabProps) {
       <SectionBar
         text={`${filteredOrders.length} transaksi ditampilkan`}
         action={
-          <div className="flex items-center gap-2">
-            <select
+          <div className="flex flex-wrap items-center gap-2">
+            <CustomSelect
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs py-1.5 px-3 bg-white border border-gray-200 rounded-lg text-gray-700 font-medium focus:outline-none focus:border-[#111d5e]"
-            >
-              <option value="">Semua Status</option>
-              <option value="paid">Lunas (Paid)</option>
-              <option value="pending">Menunggu (Pending)</option>
-              <option value="failed">Gagal / Dibatalkan</option>
-            </select>
+              onChange={setStatusFilter}
+              size="sm"
+              icon={<Filter className="w-3.5 h-3.5" />}
+              className="min-w-[170px]"
+              options={[
+                { value: "", label: "Semua Status" },
+                { value: "paid", label: "Lunas (Paid)" },
+                { value: "pending", label: "Menunggu (Pending)" },
+                { value: "failed", label: "Gagal / Dibatalkan" },
+              ]}
+            />
             <div className="relative w-60">
               <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input

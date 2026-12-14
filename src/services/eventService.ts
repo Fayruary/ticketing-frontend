@@ -5,11 +5,18 @@ export interface Event {
   organizer_id: string;
   organizer_name?: string;
   company_name?: string;
+  organizer_email?: string;
+  organizer_phone?: string;
   name: string;
   description?: string;
   poster?: string;
   city?: string;
   venue?: string;
+  address?: string;
+  latitude?: number | string | null;
+  longitude?: number | string | null;
+  terms?: string;
+  terms_and_conditions?: string;
   capacity?: number;
   event_date?: string;
   event_time?: string;
@@ -98,3 +105,8 @@ export async function publishEvent(
     method: "PATCH",
   });
 }
+
+
+
+
+

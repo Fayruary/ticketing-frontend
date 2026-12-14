@@ -172,7 +172,7 @@ export default function KerjasamaPage() {
         {/* Hero Section */}
         <section className="border-b border-gray-100 bg-white">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-            <div className="max-w-3xl">
+            <div className="mx-auto max-w-3xl text-center">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-[#111d5e] text-xs font-bold mb-5">
                 <Handshake className="w-4 h-4 text-blue-600" />
                 <span>Program Kemitraan Event Organizer</span>
@@ -182,13 +182,13 @@ export default function KerjasamaPage() {
                 Ajukan &amp; Jual Tiket Event Anda di TixGoo
               </h1>
 
-              <p className="mt-4 text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl">
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-600 sm:text-base">
                 Daftarkan konser, festival, atau acara Anda secara online. Pantau proses
                 review Admin, revisi data bila diperlukan, hingga event tayang dan siap
                 dijual ke pengunjung.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => scrollToForm()}
@@ -198,18 +198,6 @@ export default function KerjasamaPage() {
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
-                <Link
-                  href="/kerjasama/status"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold text-[#111d5e] border border-[#111d5e] hover:bg-[#111d5e] hover:text-white transition-all"
-                >
-                  <ClipboardList className="w-4 h-4" />
-                  <span>Pantau Pengajuan Saya</span>
-                  {visibleMyCount > 0 && (
-                    <span className="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-[#111d5e]">
-                      {visibleMyCount}
-                    </span>
-                  )}
-                </Link>
               </div>
             </div>
           </div>
@@ -217,7 +205,7 @@ export default function KerjasamaPage() {
 
         {/* Pricelist Section */}
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
                 Pilihan Paket Kerja Sama
@@ -226,6 +214,18 @@ export default function KerjasamaPage() {
                 Pilih paket yang sesuai dengan skala acara Anda lalu isi formulir pengajuan.
               </p>
             </div>
+            <Link
+              href="/kerjasama/status"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-bold text-[#111d5e] transition-colors hover:border-[#111d5e] hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111d5e] focus-visible:ring-offset-2"
+            >
+              <ClipboardList className="h-4 w-4" />
+              <span>Pantau Pengajuan Saya</span>
+              {visibleMyCount > 0 && (
+                <span className="ml-0.5 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#111d5e]">
+                  {visibleMyCount}
+                </span>
+              )}
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

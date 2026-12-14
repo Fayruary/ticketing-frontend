@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import TicketCard from "@/components/tickets/TicketCard"; // sesuaikan path jika berbeda
+import CheckoutPaymentStep from "@/components/checkout/CheckoutPaymentStep";
 import { getEventById, type Event } from "@/services/eventService";
 import { getTicketCategories, type TicketCategory } from "@/services/ticketService";
 import {
@@ -30,7 +31,6 @@ import {
   Mail,
   Phone,
   AlertCircle,
-  CreditCard,
   Plus,
   Minus,
   ShoppingBag,
@@ -38,8 +38,6 @@ import {
   Calendar,
   MapPin,
   Users,
-  RefreshCw,
-  Lock,
   ChevronRight,
   Check,
   X,
@@ -1028,97 +1026,22 @@ export default function CheckoutPage({ params }: { params: Promise<{ id: string 
         {/* STEP 3: METODE PEMBAYARAN MIDTRANS SANDBOX SNAP                */}
         {/* ============================================================== */}
         {currentStep === 3 && (
-          <div className="max-w-2xl mx-auto space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm space-y-6 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#111d5e] mx-auto shadow-sm">
-                <CreditCard className="w-7 h-7" />
-              </div>
-
-              <div className="space-y-1">
-                <h2 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
-                  Selesaikan Pembayaran Anda
-                </h2>
-                <p className="text-xs text-gray-500">
-                  Pesanan tagihan <strong className="text-gray-800">{order?.invoice_code || "INV-TAGIHAN"}</strong> siap dibayar via Midtrans Sandbox Snap Gateway.
-                </p>
-              </div>
-
-              {/* Total Tagihan Box */}
-              <div className="p-4 rounded-2xl bg-[#111d5e]/5 border border-[#111d5e]/20 max-w-sm mx-auto">
-                <span className="text-[11px] font-bold text-gray-500 block">TOTAL TAGIHAN</span>
-                <span className="text-2xl sm:text-3xl font-black text-[#111d5e]">
-                  {formatRupiah(order?.total || grandTotal)}
-                </span>
-                <span className="text-[11px] text-gray-500 block mt-1">
-                  {totalPhysicalTickets} Tiket Fisik · {buyerName}
-                </span>
-              </div>
-
-              {/* Supported Midtrans Payment Channels */}
-              <div className="space-y-3 pt-2 text-left bg-gray-50 p-4 sm:p-5 rounded-2xl border border-gray-200/80">
-                <span className="text-xs font-black text-gray-800 block">
-                  Metode Pembayaran Tersedia (Midtrans Sandbox):
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[11px] font-bold text-gray-700">
-                  <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm">
-                    QRIS Instan
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm">
-                    BCA / Mandiri VA
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm">
-                    BNI / BRI VA
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white border border-gray-200 shadow-sm">
-                    Kartu Kredit Demo
-                  </div>
-                </div>
-                <p className="text-[11px] text-gray-500 text-center pt-1">
-                  Terintegrasi langsung dengan Snap API resmi Midtrans Sandbox.
-                </p>
-              </div>
-
-              {/* Main Pay with Midtrans Button */}
-              <div className="space-y-3 pt-2">
-                <button
-                  type="button"
-                  onClick={handleOpenMidtransSnap}
-                  className="w-full py-4 rounded-2xl font-black text-sm bg-[#111d5e] hover:bg-[#0c1543] text-white shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
-                >
-                  <Lock className="w-4 h-4" />
-                  <span>Buka Pembayaran Midtrans Snap</span>
-                </button>
-
-                {/* Simulator Option for Sandbox Demo */}
-                <div className="pt-4 border-t border-gray-100 space-y-2">
-                  <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider block">
-                    Mode Pengujian / Demonstrasi UKK:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={handleSimulatePaymentDemo}
-                    disabled={verifyingPayment}
-                    className="w-full py-3 rounded-2xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
-                  >
-                    {verifyingPayment ? (
-                      <>
-                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                        <span>Memverifikasi Pembayaran...</span>
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>Simulasikan Pembayaran Berhasil (Sandbox Simulator)</span>
-                      </>
-                    )}
-                  </button>
-                  <p className="text-[10px] text-gray-400">
-                    Gunakan simulasi ini untuk langsung memverifikasi transaksi dan menerbitkan E-Ticket QR Code tanpa memerlukan tunnel webhook eksternal.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <CheckoutPaymentStep
+            event={event}
+            order={order}
+            snapToken={snapToken}
+            categories={categories}
+            selectedItems={selectedItems}
+            totalPhysicalTickets={totalPhysicalTickets}
+            buyerName={buyerName}
+            buyerEmail={buyerEmail}
+            subtotal={subtotal}
+            adminFee={adminFee}
+            grandTotal={grandTotal}
+            verifyingPayment={verifyingPayment}
+            onOpenMidtransSnap={handleOpenMidtransSnap}
+            onSimulatePayment={handleSimulatePaymentDemo}
+          />
         )}
 
         {/* ============================================================== */}

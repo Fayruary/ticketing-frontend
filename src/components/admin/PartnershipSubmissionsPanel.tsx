@@ -24,6 +24,7 @@ import {
   usePagination,
 } from "./adminShared";
 import { resolveBannerImageUrl } from "@/services/bannerService";
+import CustomSelect from "@/components/ui/CustomSelect";
 import {
   approvePartnership,
   getAllPartnerships,
@@ -203,28 +204,33 @@ export default function PartnershipSubmissionsPanel({
                 className="pl-8 pr-3 py-2 bg-white border border-gray-300 rounded-lg text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-[#111d5e]"
               />
             </div>
-            <select
+            <CustomSelect
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 focus:outline-none focus:border-[#111d5e]"
-            >
-              <option value="all">Semua Review</option>
-              <option value="pending">Pending</option>
-              <option value="revision_requested">Perlu Revisi</option>
-              <option value="approved">Disetujui</option>
-              <option value="rejected">Ditolak</option>
-            </select>
-            <select
+              onChange={(val) => setStatusFilter(val)}
+              size="sm"
+              className="w-44"
+              options={[
+                { value: "all", label: "Semua Review" },
+                { value: "pending", label: "Pending" },
+                { value: "revision_requested", label: "Perlu Revisi" },
+                { value: "approved", label: "Disetujui" },
+                { value: "rejected", label: "Ditolak" },
+              ]}
+            />
+            <CustomSelect
               value={paymentFilter}
-              onChange={(e) => setPaymentFilter(e.target.value)}
-              className="px-3 py-2 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 focus:outline-none focus:border-[#111d5e]"
-            >
-              <option value="all">Semua Pembayaran</option>
-              <option value="unpaid">Belum Bayar</option>
-              <option value="paid">Sudah Bayar</option>
-              <option value="expired">Kedaluwarsa</option>
-              <option value="failed">Gagal</option>
-            </select>
+              onChange={(val) => setPaymentFilter(val)}
+              size="sm"
+              className="w-48"
+              menuAlign="right"
+              options={[
+                { value: "all", label: "Semua Pembayaran" },
+                { value: "unpaid", label: "Belum Bayar" },
+                { value: "paid", label: "Sudah Bayar" },
+                { value: "expired", label: "Kedaluwarsa" },
+                { value: "failed", label: "Gagal" },
+              ]}
+            />
           </div>
         }
       />

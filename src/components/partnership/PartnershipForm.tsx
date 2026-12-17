@@ -21,6 +21,7 @@ import {
   type TicketCategoryDraft,
 } from "@/services/partnershipService";
 import { formatRupiah } from "@/lib/utils";
+import CustomSelect from "@/components/ui/CustomSelect";
 
 interface PartnershipFormProps {
   mode: "create" | "edit";
@@ -410,17 +411,12 @@ export default function PartnershipForm({
           </div>
           <div>
             <label className={labelClass}>Genre / Kategori</label>
-            <select
+            <CustomSelect
               value={eventGenre}
-              onChange={(e) => setEventGenre(e.target.value)}
-              className={inputClass}
-            >
-              {GENRE_OPTIONS.map((g) => (
-                <option key={g} value={g}>
-                  {g}
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setEventGenre(val)}
+              size="md"
+              options={GENRE_OPTIONS.map((g) => ({ value: g, label: g }))}
+            />
           </div>
           <div>
             <label className={labelClass}>Kota *</label>
